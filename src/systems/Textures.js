@@ -315,7 +315,7 @@ function drawBackground(c) {
   for (let yy = 136; yy < 150; yy += 7) { c.beginPath(); c.moveTo(0, yy); c.lineTo(W, yy); c.stroke(); }
   for (let xx = 0; xx < W; xx += 28) { c.beginPath(); c.moveTo(xx, 129); c.lineTo(xx, 136); c.moveTo(xx + 14, 136); c.lineTo(xx + 14, 143); c.stroke(); }
   c.fillStyle = '#2b2d42'; c.font = 'bold 15px Impact, Arial Black, sans-serif'; c.textAlign = 'center';
-  c.fillText('STREET KINGS  •  ACCRA', 480, 141);
+  c.fillText('STREET KINGS  •  TAMALE', 480, 141);
 
   // ground (red earth) + speckles
   c.fillStyle = '#b5683a'; c.fillRect(0, 150, W, H - 150);
