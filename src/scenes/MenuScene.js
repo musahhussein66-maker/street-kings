@@ -95,12 +95,17 @@ export class MenuScene extends Phaser.Scene {
     // top row: sound + fullscreen, coins
     this.soundBtn = button(this, 52, 44, 76, 50, '', { fill: 0xffffff, size: 20, cb: () => this.toggleSound() });
     this.refreshSound();
-    if (this.sys.game.device.fullscreen.available) {
-      button(this, 140, 44, 76, 50, 'FULL', { fill: 0xffffff, size: 18, cb: () => (this.scale.isFullscreen ? this.scale.stopFullscreen() : this.scale.startFullscreen()) });
-    }
+    button(this, 140, 44, 76, 50, 'FULL', { fill: 0xffffff, size: 18, cb: () => this.fullscreen() });
     this.add.image(790, 44, 'coin').setScale(0.75);
     this.coinTxt = txt(this, 812, 44, String(Save.data.coins), 30, '#ffd60a', { ox: 0, st: 5 });
     txt(this, 480, H - 12, 'WASD / Arrows move  •  SPACE shoot  •  E tackle  •  SHIFT sprint', 13, '#ffffffaa', { st: 0, stroke: '', font: 'Arial, sans-serif' });
+  }
+
+  fullscreen() {
+    if (this.scale.isFullscreen) { this.scale.stopFullscreen(); return; }
+    if (this.sys.game.device.fullscreen.available) { this.scale.startFullscreen(); return; }
+    // iPhone Safari/Chrome don't allow fullscreen for web pages; a home-screen app is fullscreen.
+    modal(this, 'FULL SCREEN', 'Your browser does not allow fullscreen for web pages.\n\nOn iPhone: tap the Share button, choose "Add to Home Screen", then open Street Kings from your home screen for a true fullscreen game.\n\nTip: rotating the phone and scrolling the page hides the toolbar in some browsers.', { h: 380, size: 20 });
   }
 
   refreshChips() {

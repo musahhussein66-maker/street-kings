@@ -91,3 +91,10 @@ intent in `MatchScene.step()` instead of `AIController.decide()`. Multiplayer is
 
 Static scenery is a single pre-rendered texture; only 2 players, 1 ball and small particle bursts are
 updated per frame. Physics is simple analytic circle/line maths (no heavy engine) and delta time is clamped.
+
+## Mobile layout notes
+
+The canvas is fitted (aspect-ratio preserved, never cropped) to the *visible* viewport: `100dvh`, iPhone safe-area
+insets (`env(safe-area-inset-*)`), and JS refits on `resize`, `orientationchange` and `visualViewport` changes (browser toolbar
+collapsing/expanding). iPhone browsers don't support the Fullscreen API for web pages, so the menu's FULL button explains
+"Add to Home Screen", which launches the game fullscreen.
