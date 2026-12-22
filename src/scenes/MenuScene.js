@@ -63,7 +63,7 @@ export class MenuScene extends Phaser.Scene {
     const b = txt(this, cx + 6, 230, 'KINGS', 124, '#ffd60a', { stroke: '#1b1b1b', st: 14 }).setAngle(-4);
     a.setShadow(5, 6, '#000', 0, true, true); b.setShadow(6, 7, '#000', 0, true, true);
     this.tweens.add({ targets: [a, b], scale: { from: 1, to: 1.04 }, yoyo: true, repeat: -1, duration: 700, ease: 'Sine.inOut' });
-    txt(this, cx, 318, 'ACCRA STREET FOOTBALL', 22, '#ffffff', { stroke: '#0b5d2a', st: 6 });
+    txt(this, cx, 318, 'TAMALE STREET FOOTBALL', 22, '#ffffff', { stroke: '#0b5d2a', st: 6 });
     // Ghana-style tri-colour bar
     const bar = this.add.graphics();
     [0xce1126, 0xfcd116, 0x1b9e4b].forEach((c, i) => bar.fillStyle(c, 1).fillRect(cx - 120 + i * 80, 336, 80, 8));
